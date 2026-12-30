@@ -1,0 +1,69 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "blocks": {
+        "p1": { "type": "perk", "settings": { "icon": "truck", "title": "Free shipping", "text": "On orders over $50" } },
+        "p2": { "type": "perk", "settings": { "icon": "return", "title": "Easy returns", "text": "30-day return policy" } },
+        "p3": { "type": "perk", "settings": { "icon": "lock", "title": "Secure payment", "text": "100% secure checkout" } },
+        "p4": { "type": "perk", "settings": { "icon": "support", "title": "24/7 support", "text": "Dedicated support" } }
+      },
+      "block_order": ["p1", "p2", "p3", "p4"],
+      "settings": {
+        "eyebrow": "New collection",
+        "heading": "Elevate your lifestyle",
+        "heading_accent": "with premium products",
+        "text": "<p>Discover carefully curated products designed for quality, style and everyday comfort.</p>",
+        "btn1_label": "Shop now",
+        "btn2_label": "Explore collections",
+        "disc_top": "Up to",
+        "disc_value": "30%",
+        "disc_bottom": "Off"
+      }
+    },
+    "categories": {
+      "type": "category-grid",
+      "blocks": {
+        "c1": { "type": "collection", "settings": { "title": "Men's fashion" } },
+        "c2": { "type": "collection", "settings": { "title": "Women's fashion" } },
+        "c3": { "type": "collection", "settings": { "title": "Footwear" } },
+        "c4": { "type": "collection", "settings": { "title": "Watches" } },
+        "c5": { "type": "collection", "settings": { "title": "Bags" } },
+        "c6": { "type": "collection", "settings": { "title": "Accessories" } },
+        "c7": { "type": "collection", "settings": { "title": "Home & living" } },
+        "c8": { "type": "collection", "settings": { "title": "Beauty & care" } }
+      },
+      "block_order": ["c1", "c2", "c3", "c4", "c5", "c6", "c7", "c8"],
+      "settings": { "heading": "Shop by category", "link_label": "View all collections" }
+    },
+    "promo": {
+      "type": "promo-countdown",
+      "settings": {
+        "eyebrow": "Limited time offer",
+        "heading": "Spring sale is live!",
+        "text": "Get up to 30% off selected items.",
+        "btn_label": "Shop the sale",
+        "end_date": "2027-03-31T23:59:00",
+        "timer_title": "Hurry up!",
+        "timer_sub": "Offer ends in"
+      }
+    },
+    "trending": {
+      "type": "featured-products",
+      "settings": { "heading": "Trending products", "limit": 5, "link_label": "View all products" }
+    },
+    "trust": {
+      "type": "trust-bar",
+      "blocks": {
+        "t1": { "type": "item", "settings": { "icon": "star", "title": "Loved by customers", "text": "Read our verified reviews" } },
+        "t2": { "type": "item", "settings": { "icon": "truck", "title": "Fast & free shipping", "text": "On orders over $50" } },
+        "t3": { "type": "item", "settings": { "icon": "return", "title": "30-day money back", "text": "No questions asked" } },
+        "t4": { "type": "item", "settings": { "icon": "shield", "title": "Secure & safe checkout", "text": "Your data is protected" } }
+      },
+      "block_order": ["t1", "t2", "t3", "t4"],
+      "settings": { "heading": "Why shop with Nirvana" }
+    },
+    "newsletter": { "type": "newsletter", "settings": {} }
+  },
+  "order": ["hero", "categories", "promo", "trending", "trust", "newsletter"]
+}

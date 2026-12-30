@@ -1,0 +1,96 @@
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="pill">{% render 'icon', name: 'star', size: 14 %}{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+      <h1 class="hero__title">
+        {{ section.settings.heading }}
+        {%- if section.settings.heading_accent != blank %}<br><span>{{ section.settings.heading_accent }}</span>{% endif -%}
+      </h1>
+      <div class="hero__text">{{ section.settings.text }}</div>
+      <div class="hero__ctas">
+        {%- if section.settings.btn1_label != blank -%}
+          <a class="btn" href="{{ section.settings.btn1_link | default: routes.all_products_collection_url }}">{{ section.settings.btn1_label }} {% render 'icon', name: 'arrow', size: 16 %}</a>
+        {%- endif -%}
+        {%- if section.settings.btn2_label != blank -%}
+          <a class="btn btn--ghost" href="{{ section.settings.btn2_link | default: routes.collections_url }}">{{ section.settings.btn2_label }}</a>
+        {%- endif -%}
+        {%- if section.settings.review_count != blank -%}
+          {%- assign rating = section.settings.review_rating | default: '5' -%}
+          {%- assign pct = rating | times: 20 -%}
+          <div class="rating-badge" aria-label="Rated {{ rating }} out of 5 from {{ section.settings.review_count }} reviews">
+            <span class="stars__track" style="--pct: {{ pct }}%" aria-hidden="true">★★★★★</span>
+            <span><strong>{{ rating }}</strong>/5 · {{ section.settings.review_count }} reviews</span>
+          </div>
+        {%- endif -%}
+      </div>
+      {%- if section.blocks.size > 0 -%}
+        <ul class="perks">
+          {%- for block in section.blocks -%}
+            <li {{ block.shopify_attributes }}>
+              {% render 'icon', name: block.settings.icon, size: 24 %}
+              <span><strong>{{ block.settings.title }}</strong>{{ block.settings.text }}</span>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    <div class="hero__media">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 55vw, 100vw', widths: '600,900,1200,1400' }}
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder' }}
+      {%- endif -%}
+      {%- if section.settings.disc_value != blank -%}
+        <div class="disc">
+          <small>{{ section.settings.disc_top }}</small>
+          <b>{{ section.settings.disc_value }}</b>
+          <small>{{ section.settings.disc_bottom }}</small>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Badge", "default": "New collection" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Elevate your lifestyle" },
+    { "type": "text", "id": "heading_accent", "label": "Heading (accent line)", "default": "with premium products" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Discover carefully curated products designed for quality, style and everyday comfort.</p>" },
+    { "type": "text", "id": "btn1_label", "label": "Primary button", "default": "Shop now" },
+    { "type": "url", "id": "btn1_link", "label": "Primary button link" },
+    { "type": "text", "id": "btn2_label", "label": "Secondary button", "default": "Explore collections" },
+    { "type": "url", "id": "btn2_link", "label": "Secondary button link" },
+    { "type": "header", "content": "Reviews badge" },
+    { "type": "text", "id": "review_rating", "label": "Average rating (out of 5)", "placeholder": "4.9" },
+    { "type": "text", "id": "review_count", "label": "Number of reviews", "info": "Use the real figures from your reviews app. Leave blank to hide the badge." },
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "Landscape product still life, at least 1400px wide" },
+    { "type": "header", "content": "Discount badge" },
+    { "type": "text", "id": "disc_top", "label": "Top line", "default": "Up to" },
+    { "type": "text", "id": "disc_value", "label": "Value", "default": "30%" },
+    { "type": "text", "id": "disc_bottom", "label": "Bottom line", "default": "Off" }
+  ],
+  "blocks": [
+    {
+      "type": "perk",
+      "name": "Perk",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "truck", "options": [
+          { "value": "truck", "label": "Truck" }, { "value": "return", "label": "Return" },
+          { "value": "lock", "label": "Lock" }, { "value": "support", "label": "Clock" },
+          { "value": "shield", "label": "Shield" }, { "value": "leaf", "label": "Leaf" }
+        ] },
+        { "type": "text", "id": "title", "label": "Title", "default": "Free shipping" },
+        { "type": "text", "id": "text", "label": "Text", "default": "On orders over $50" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Hero", "blocks": [{ "type": "perk" }, { "type": "perk" }] }]
+}
+{% endschema %}

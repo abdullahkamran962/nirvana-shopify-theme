@@ -1,0 +1,37 @@
+{%- comment -%} Usage: {% render 'product-card', product: product %} {%- endcomment -%}
+<article class="card">
+  <a class="card__media" href="{{ product.url | default: '#' }}">
+    {%- if product.compare_at_price > product.price -%}
+      <span class="badge">{{ 'general.sale' | t }}</span>
+    {%- elsif product.tags contains 'new' or product.tags contains 'New' -%}
+      <span class="badge">{{ 'general.new' | t }}</span>
+    {%- endif -%}
+    {%- if product.featured_media -%}
+      {{ product.featured_media | image_url: width: 600 | image_tag: loading: 'lazy', alt: product.title, sizes: '(min-width: 990px) 20vw, 50vw', widths: '300,450,600' }}
+    {%- else -%}
+      {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder' }}
+    {%- endif -%}
+  </a>
+  <div class="card__body">
+    <h3 class="card__title"><a href="{{ product.url | default: '#' }}">{{ product.title | default: 'Product title' }}</a></h3>
+    <div class="price">
+      <span class="price__now">{{ product.price | default: 2900 | money }}</span>
+      {%- if product.compare_at_price > product.price -%}
+        <s class="price__was">{{ product.compare_at_price | money }}</s>
+      {%- endif -%}
+    </div>
+    <div class="card__foot">
+      {% render 'stars', product: product %}
+      {%- if product.available -%}
+        <form method="post" action="{{ routes.cart_add_url }}" class="js-add" accept-charset="UTF-8">
+          <input type="hidden" name="form_type" value="product">
+          <input type="hidden" name="utf8" value="✓">
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          <button type="submit" class="card__cart" aria-label="{{ 'general.add_to_cart' | t }}: {{ product.title | escape }}">
+            {% render 'icon', name: 'cart', size: 18 %}
+          </button>
+        </form>
+      {%- endif -%}
+    </div>
+  </div>
+</article>

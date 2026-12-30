@@ -1,0 +1,33 @@
+<section class="sect">
+  <div class="wrap">
+    <div class="news">
+      <span class="news__icon">{% render 'icon', name: 'mail', size: 28 %}</span>
+      <div class="news__copy">
+        <h2>{{ section.settings.heading }}</h2>
+        <p>{{ section.settings.text }}</p>
+      </div>
+      {%- form 'customer', class: 'news__form', id: 'NewsletterForm' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        {%- if form.posted_successfully? -%}
+          <p class="news__ok" role="status">Thanks for subscribing!</p>
+        {%- else -%}
+          <label for="NewsletterEmail" class="visually-hidden">Email</label>
+          <input id="NewsletterEmail" type="email" name="contact[email]" placeholder="Enter your email" autocomplete="email" required>
+          <button class="btn" type="submit">Subscribe</button>
+          {%- if form.errors -%}<p class="news__err">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>{%- endif -%}
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Join the Nirvana list" },
+    { "type": "text", "id": "text", "label": "Text", "default": "New arrivals, early sale access and the occasional good read." }
+  ],
+  "presets": [{ "name": "Newsletter" }]
+}
+{% endschema %}

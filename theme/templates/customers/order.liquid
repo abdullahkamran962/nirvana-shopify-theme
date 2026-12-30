@@ -1,0 +1,19 @@
+<section class="wrap page acct">
+  <div class="page__head"><h1>Order {{ order.name }}</h1><a class="more" href="{{ routes.account_url }}">Back to account</a></div>
+  <p>Placed on {{ order.created_at | date: '%B %d, %Y' }} · {{ order.financial_status_label }} · {{ order.fulfillment_status_label }}</p>
+  <table class="orders">
+    <thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Total</th></tr></thead>
+    <tbody>
+      {%- for item in order.line_items -%}
+        <tr><td>{{ item.title | link_to: item.product.url }}</td><td>{{ item.final_price | money }}</td><td>{{ item.quantity }}</td><td>{{ item.final_line_price | money }}</td></tr>
+      {%- endfor -%}
+    </tbody>
+    <tfoot>
+      <tr><td colspan="3">Subtotal</td><td>{{ order.line_items_subtotal_price | money }}</td></tr>
+      <tr><td colspan="3">Shipping</td><td>{{ order.shipping_price | money }}</td></tr>
+      <tr><td colspan="3">Tax</td><td>{{ order.tax_price | money }}</td></tr>
+      <tr><td colspan="3"><strong>Total</strong></td><td><strong>{{ order.total_price | money_with_currency }}</strong></td></tr>
+    </tfoot>
+  </table>
+  <h2>Shipping address</h2>{{ order.shipping_address | format_address }}
+</section>

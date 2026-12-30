@@ -1,0 +1,37 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Nirvana",
+    "theme_version": "1.0.0",
+    "theme_author": "Nirvana",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/manual/online-store/themes"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      { "type": "color", "id": "color_primary", "label": "Primary (buttons, accents)", "default": "#2F5D34" },
+      { "type": "color", "id": "color_dark", "label": "Dark (announcement bar, badges)", "default": "#14301C" },
+      { "type": "color", "id": "color_accent", "label": "Highlight (stars)", "default": "#E5A823" },
+      { "type": "color", "id": "color_cream", "label": "Soft background", "default": "#F4EADF" },
+      { "type": "color", "id": "color_ink", "label": "Text", "default": "#141414" },
+      { "type": "color", "id": "color_sale", "label": "Sale badge", "default": "#2F5D34" }
+    ]
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      { "type": "image_picker", "id": "favicon", "label": "Favicon", "info": "32 x 32px PNG" },
+      { "type": "text", "id": "logo_tagline", "label": "Logo tagline", "info": "Small text under the logo. Leave blank to hide." }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      { "type": "url", "id": "social_facebook", "label": "Facebook" },
+      { "type": "url", "id": "social_instagram", "label": "Instagram" },
+      { "type": "url", "id": "social_twitter", "label": "X / Twitter" },
+      { "type": "url", "id": "social_pinterest", "label": "Pinterest" }
+    ]
+  }
+]

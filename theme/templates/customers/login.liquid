@@ -1,0 +1,26 @@
+<section class="wrap page page--narrow acct">
+  <h1>Sign in</h1>
+  <div data-recover hidden>
+    <h2>Reset your password</h2>
+    {%- form 'recover_customer_password' -%}
+      {{ form.errors | default_errors }}
+      {%- if form.posted_successfully? -%}<p role="status">We've sent you an email with a reset link.</p>{%- endif -%}
+      <label for="RecoverEmail">Email</label>
+      <input id="RecoverEmail" type="email" name="email" autocomplete="email" required>
+      <button class="btn btn--block" type="submit">Send reset link</button>
+      <button class="linkbtn" type="button" data-recover-toggle>Back to sign in</button>
+    {%- endform -%}
+  </div>
+  <div data-login>
+    {%- form 'customer_login' -%}
+      {{ form.errors | default_errors }}
+      <label for="LoginEmail">Email</label>
+      <input id="LoginEmail" type="email" name="customer[email]" autocomplete="email" required>
+      <label for="LoginPassword">Password</label>
+      <input id="LoginPassword" type="password" name="customer[password]" autocomplete="current-password" required>
+      <button class="linkbtn" type="button" data-recover-toggle>Forgot your password?</button>
+      <button class="btn btn--block" type="submit">Sign in</button>
+    {%- endform -%}
+    <p>New here? <a href="{{ routes.account_register_url }}">Create an account</a></p>
+  </div>
+</section>

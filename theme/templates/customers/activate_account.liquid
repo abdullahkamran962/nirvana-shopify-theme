@@ -1,0 +1,10 @@
+<section class="wrap page page--narrow acct">
+  <h1>Activate account</h1>
+  {%- form 'activate_customer_password' -%}
+    {{ form.errors | default_errors }}
+    <label for="ActPw">Password</label><input id="ActPw" type="password" name="customer[password]" autocomplete="new-password" required>
+    <label for="ActPw2">Confirm password</label><input id="ActPw2" type="password" name="customer[password_confirmation]" autocomplete="new-password" required>
+    <button class="btn btn--block" type="submit">Activate account</button>
+    <button class="btn btn--ghost btn--block" type="submit" name="decline">Decline invitation</button>
+  {%- endform -%}
+</section>

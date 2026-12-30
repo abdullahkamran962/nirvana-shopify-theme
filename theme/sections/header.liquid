@@ -1,0 +1,51 @@
+<header class="header" data-header>
+  <div class="wrap header__row">
+    <button class="header__burger" type="button" aria-label="Open menu" aria-expanded="false" data-menu-toggle>
+      {% render 'icon', name: 'menu' %}
+    </button>
+
+    <a class="header__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} home">
+      {% render 'logo', tagline: true %}
+    </a>
+
+    <nav class="nav" aria-label="Main" data-menu>
+      <ul class="nav__list">
+        {%- for link in section.settings.menu.links -%}
+          <li class="nav__item{% if link.links != blank %} has-drop{% endif %}">
+            <a href="{{ link.url }}" class="nav__link{% if link.active or link.child_active %} is-active{% endif %}" {% if link.active %}aria-current="page"{% endif %}>
+              {{ link.title }}
+              {%- if link.links != blank %}{% render 'icon', name: 'chevron', size: 14 %}{% endif -%}
+            </a>
+            {%- if link.links != blank -%}
+              <ul class="nav__drop">
+                {%- for child in link.links -%}
+                  <li><a href="{{ child.url }}">{{ child.title }}</a></li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <div class="header__icons">
+      <a href="{{ routes.search_url }}" aria-label="Search">{% render 'icon', name: 'search' %}</a>
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{{ routes.account_url }}" aria-label="Account">{% render 'icon', name: 'account' %}</a>
+      {%- endif -%}
+      <a href="{{ routes.cart_url }}" class="header__cart" aria-label="Cart">
+        {% render 'icon', name: 'cart' %}
+        <span class="header__count" data-cart-count>{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,21 @@
+{% layout none %}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Your gift card – {{ shop.name }}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&family=Tenor+Sans&display=swap" rel="stylesheet">
+  {{ 'nirvana.css' | asset_url | stylesheet_tag }}
+  {{ content_for_header }}
+</head>
+<body>
+  <main class="gate"><div class="gate__box">
+    {% render 'logo', tagline: true %}
+    <h1>{{ gift_card.initial_value | money }} gift card</h1>
+    {%- if gift_card.expired or gift_card.enabled == false -%}<p>This gift card is no longer active.</p>{%- endif -%}
+    <p>Balance: <strong>{{ gift_card.balance | money }}</strong></p>
+    <p class="giftcode">{{ gift_card.code | format_code }}</p>
+    <a class="btn" href="{{ shop.url }}">Start shopping</a>
+  </div></main>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{%- comment -%}
+  Star rating from the standard Shopify review metafields (reviews.rating / reviews.rating_count),
+  filled by apps like Judge.me or Shopify Product Reviews. Renders nothing when there are no reviews.
+{%- endcomment -%}
+{%- assign rating = product.metafields.reviews.rating.value -%}
+{%- if rating != blank -%}
+  {%- assign score = rating.rating | times: 1.0 -%}
+  {%- assign max = rating.scale_max | default: 5 -%}
+  {%- assign pct = score | divided_by: max | times: 100 -%}
+  <div class="stars" aria-label="{{ score | round: 1 }} out of {{ max }} stars">
+    <span class="stars__track" style="--pct: {{ pct }}%">★★★★★</span>
+    {%- if product.metafields.reviews.rating_count -%}
+      <span class="stars__count">({{ product.metafields.reviews.rating_count }})</span>
+    {%- endif -%}
+  </div>
+{%- endif -%}

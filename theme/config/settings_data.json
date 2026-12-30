@@ -1,0 +1,26 @@
+{
+  "current": {
+    "color_primary": "#2F5D34",
+    "color_dark": "#14301C",
+    "color_accent": "#E5A823",
+    "color_cream": "#F4EADF",
+    "color_ink": "#141414",
+    "color_sale": "#2F5D34",
+    "logo_tagline": "",
+    "social_facebook": "https://facebook.com",
+    "social_instagram": "https://instagram.com",
+    "social_twitter": "https://x.com",
+    "social_pinterest": "https://pinterest.com"
+  },
+  "presets": {
+    "Default": {
+      "color_primary": "#2F5D34",
+      "color_dark": "#14301C",
+      "color_accent": "#E5A823",
+      "color_cream": "#F4EADF",
+      "color_ink": "#141414",
+      "color_sale": "#2F5D34",
+      "logo_tagline": ""
+    }
+  }
+}

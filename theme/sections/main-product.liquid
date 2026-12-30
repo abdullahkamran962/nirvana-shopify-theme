@@ -1,0 +1,89 @@
+{%- assign current = product.selected_or_first_available_variant -%}
+<section class="wrap pdp" data-product>
+  <div class="pdp__gallery">
+    <div class="pdp__main" data-main-img>
+      {%- if product.featured_media -%}
+        {{ product.featured_media | image_url: width: 1200 | image_tag: loading: 'eager', widths: '600,900,1200', sizes: '(min-width: 990px) 50vw, 100vw' }}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder' }}
+      {%- endif -%}
+    </div>
+    {%- if product.media.size > 1 -%}
+      <ul class="pdp__thumbs">
+        {%- for media in product.media -%}
+          {%- if media.media_type == 'image' -%}
+            <li><button type="button" data-thumb="{{ media | image_url: width: 1200 }}" aria-label="Show image {{ forloop.index }}">
+              {{ media | image_url: width: 160 | image_tag: loading: 'lazy', alt: media.alt | escape }}
+            </button></li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+
+  <div class="pdp__info">
+    {%- if product.vendor != blank -%}<p class="pdp__vendor">{{ product.vendor }}</p>{%- endif -%}
+    <h1 class="pdp__title">{{ product.title }}</h1>
+    {% render 'stars', product: product %}
+    <div class="price price--lg">
+      <span class="price__now" data-price>{{ current.price | money }}</span>
+      <s class="price__was" data-compare {% unless current.compare_at_price > current.price %}hidden{% endunless %}>{{ current.compare_at_price | money }}</s>
+    </div>
+
+    {%- form 'product', product, class: 'pdp__form', data-product-form: '' -%}
+      {%- unless product.has_only_default_variant -%}
+        {%- for option in product.options_with_values -%}
+          <fieldset class="opt">
+            <legend>{{ option.name }}</legend>
+            <div class="opt__vals">
+              {%- for value in option.values -%}
+                <label class="chip">
+                  <input type="radio" name="option{{ option.position }}" value="{{ value | escape }}" {% if option.selected_value == value %}checked{% endif %} data-option>
+                  <span>{{ value }}</span>
+                </label>
+              {%- endfor -%}
+            </div>
+          </fieldset>
+        {%- endfor -%}
+      {%- endunless -%}
+      <script type="application/json" data-variants>{{ product.variants | json }}</script>
+      <input type="hidden" name="id" value="{{ current.id }}" data-variant-id>
+
+      <div class="pdp__buy">
+        <label class="qty">
+          <span class="visually-hidden">Quantity</span>
+          <input type="number" name="quantity" value="1" min="1" inputmode="numeric">
+        </label>
+        <button type="submit" class="btn btn--block" data-add {% unless current.available %}disabled{% endunless %}>
+          {%- if current.available -%}{{ 'general.add_to_cart' | t }}{%- else -%}{{ 'general.sold_out' | t }}{%- endif -%}
+        </button>
+      </div>
+      {{ form | payment_button }}
+    {%- endform -%}
+
+    <div class="rte pdp__desc">{{ product.description }}</div>
+
+    <ul class="pdp__perks">
+      <li>{% render 'icon', name: 'truck', size: 20 %} Free shipping on orders over $50</li>
+      <li>{% render 'icon', name: 'return', size: 20 %} 30-day easy returns</li>
+      <li>{% render 'icon', name: 'lock', size: 20 %} Secure checkout</li>
+    </ul>
+  </div>
+</section>
+
+{%- if product.collections.first.products.size > 1 -%}
+  <section class="sect">
+    <div class="wrap">
+      <div class="sect__head"><h2>You may also like</h2></div>
+      <div class="grid grid--5">
+        {%- for p in product.collections.first.products limit: 6 -%}
+          {%- unless p.id == product.id -%}{% render 'product-card', product: p %}{%- endunless -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{ "name": "Product page", "settings": [] }
+{% endschema %}
